@@ -1,12 +1,12 @@
 # Vibe Coding Studio
 
-> Open-source multi-agent organization template for [TeamAgent](https://github.com/ftkey/teamagent) — AI-powered team generation platform.
+> Open-source multi-agent organization template — 7 AI agents for creative coding, rapid prototyping, and design-driven development.
 
 **[Try it online →](https://teamagent.top)**　　[中文文档](./README_ZH.md)
 
 ## What is Vibe Coding Studio?
 
-Vibe Coding Studio is a ready-to-use multi-agent team template designed for creative coding, rapid prototyping, and design-driven development. It spawns **7 AI agents** organized into 2 workflow packs:
+Vibe Coding Studio is a ready-to-use multi-agent team template. It spawns **7 AI agents** organized into 2 workflow packs:
 
 ### Creative Studio Pack ✨
 
@@ -29,48 +29,70 @@ Vibe Coding Studio is a ready-to-use multi-agent team template designed for crea
 
 **Workflow**: PM → Designer → Developer → QA (loop on bugs)
 
+## Download
+
+Pre-generated configuration files for 3 platforms:
+
+| Platform | ZIP | Description |
+|---|---|---|
+| [OpenClaw](./openclaw/) | [vibe-coding-studio-openclaw.zip](./vibe-coding-studio-openclaw.zip) | `.openclaw/workspace/` — AGENTS.md, SOUL.md, IDENTITY.md, USER.md, TOOLS.md |
+| [Claude Code](./claude/) | [vibe-coding-studio-claude.zip](./vibe-coding-studio-claude.zip) | `.claude/agents/` + `CLAUDE.md` — subagent definitions + project rules |
+| [Hermes](./hermes/) | [vibe-coding-studio-hermes.zip](./vibe-coding-studio-hermes.zip) | `.hermes/skills/` — SKILL.md per agent (agentskills.io spec) |
+
+Each ZIP contains 13 files: 2 × AGENTS.md, 2 × MEMORY.md, 7 × SOUL.md, 1 × org overview, 1 × INSTALL.md.
+
 ## Quick Start
 
-### Option 1: Use on TeamAgent (Free)
+### Option 1: Download and extract
+
+```bash
+# Pick your platform
+unzip vibe-coding-studio-openclaw.zip -d ./my-project   # OpenClaw
+unzip vibe-coding-studio-claude.zip -d ./my-project      # Claude Code
+unzip vibe-coding-studio-hermes.zip -d ./my-project      # Hermes
+```
+
+### Option 2: Use on TeamAgent (Free)
 
 1. Visit [teamagent.top](https://teamagent.top)
 2. Sign up for a free account
 3. Select **Vibe Coding Studio** template
 4. Click "Use Template" — your AI team is ready
 
-### Option 2: Use with self-hosted TeamAgent
+### Option 3: Use the YAML source
 
-1. Clone this repo into your TeamAgent presets directory:
-   ```bash
-   # Copy org preset
-   cp orgs/vibe-coding.yaml /path/to/teamagent/api/modules/tpl/data/presets/orgs/
-
-   # Copy pack presets
-   cp packs/*.yaml /path/to/teamagent/api/modules/tpl/data/presets/packs/
-   ```
-2. Restart the TeamAgent server
-3. The template will appear in the template browser
-
-### Option 3: Use the YAML directly
-
-Each pack YAML defines agents with:
-- **O*NET occupation codes** for role grounding
-- **Skills** and **constraints** for behavior boundaries
-- **Tasks** for responsibility definition
-- **Workflow** for inter-agent handoff rules
-
-You can adapt these definitions to any multi-agent framework.
+Edit `orgs/vibe-coding.yaml` and `packs/*.yaml` to customize agents, then use with [TeamAgent](https://github.com/ftkey/teamagent) to regenerate platform files.
 
 ## File Structure
 
 ```
 teamagent-vibe-template/
 ├── orgs/
-│   └── vibe-coding.yaml      # Organization preset (references packs)
+│   └── vibe-coding.yaml              # Organization preset (references packs)
 ├── packs/
-│   ├── creative-studio.yaml  # Creative Studio pack (3 agents)
-│   └── product-delivery.yaml # Product Delivery pack (4 agents)
-└── README.md
+│   ├── creative-studio.yaml          # Creative Studio pack (3 agents)
+│   └── product-delivery.yaml         # Product Delivery pack (4 agents)
+├── openclaw/                         # Pre-generated OpenClaw files
+│   ├── AGENTS.md
+│   ├── Creative_Studio/
+│   │   ├── AGENTS.md
+│   │   ├── MEMORY.md
+│   │   ├── Visual_Designer/SOUL.md
+│   │   ├── Content_Creator/SOUL.md
+│   │   └── Brand_Manager/SOUL.md
+│   ├── Product_Delivery/
+│   │   ├── AGENTS.md
+│   │   ├── MEMORY.md
+│   │   ├── Product_Manager/SOUL.md
+│   │   ├── Product_Designer/SOUL.md
+│   │   ├── Developer/SOUL.md
+│   │   └── Quality_Engineer/SOUL.md
+│   └── INSTALL.md
+├── claude/                           # Pre-generated Claude Code files
+├── hermes/                           # Pre-generated Hermes files
+├── vibe-coding-studio-openclaw.zip
+├── vibe-coding-studio-claude.zip
+└── vibe-coding-studio-hermes.zip
 ```
 
 ## YAML Schema
@@ -111,32 +133,10 @@ workflow:
 
 ## Customization
 
-### Modify agents
-
-Edit any pack YAML to:
-- Add/remove agents
-- Change skills and constraints
-- Adjust workflow handoff rules
-
-### Create a new pack
-
-1. Create a new YAML file in `packs/`
-2. Define your agents and workflow
-3. Reference it from `orgs/vibe-coding.yaml` by adding to `packIds`
-
-### Use standalone
-
-The agent definitions follow a general schema compatible with:
-- TeamAgent's MCP (Model Context Protocol) integration
-- Custom multi-agent orchestration frameworks
-- Prompt engineering for individual LLM calls
+1. Edit pack YAMLs in `packs/` to add/remove agents or change skills
+2. Add new packs and reference them in `orgs/vibe-coding.yaml`
+3. Use with [TeamAgent](https://github.com/ftkey/teamagent) to regenerate platform files
 
 ## License
 
 MIT — free to use, modify, and distribute.
-
-## Links
-
-- **TeamAgent Platform**: [teamagent.top](https://teamagent.top)
-- **TeamAgent Source**: [github.com/ftkey/teamagent](https://github.com/ftkey/teamagent)
-- **Report Issues**: [GitHub Issues](https://github.com/ftkey/teamagent-vibe-template/issues)

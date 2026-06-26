@@ -1,12 +1,12 @@
 # Vibe Coding Studio
 
-> [TeamAgent](https://github.com/ftkey/teamagent) 开源多智能体组织模板 — AI 驱动的团队生成平台。
+> 开源多智能体组织模板 — 7 个 AI Agent，专为创意编程、快速原型验证和设计驱动开发而生。
 
 **[在线体验 →](https://teamagent.top)**　　[English](./README.md)
 
 ## 什么是 Vibe Coding Studio？
 
-Vibe Coding Studio 是一个开箱即用的多智能体团队模板，专为创意编程、快速原型验证和设计驱动开发而设计。它包含 **7 个 AI Agent**，分为 2 个工作流 Pack：
+Vibe Coding Studio 是一个开箱即用的多智能体团队模板，包含 **7 个 AI Agent**，分为 2 个工作流 Pack：
 
 ### Creative Studio Pack ✨
 
@@ -29,50 +29,70 @@ Vibe Coding Studio 是一个开箱即用的多智能体团队模板，专为创�
 
 **工作流**：PM → Designer → Developer → QA（发现 Bug 时回退 Developer）
 
+## 下载
+
+三个平台的预生成配置文件：
+
+| 平台 | ZIP | 说明 |
+|---|---|---|
+| [OpenClaw](./openclaw/) | [vibe-coding-studio-openclaw.zip](./vibe-coding-studio-openclaw.zip) | `.openclaw/workspace/` — AGENTS.md, SOUL.md, IDENTITY.md, USER.md, TOOLS.md |
+| [Claude Code](./claude/) | [vibe-coding-studio-claude.zip](./vibe-coding-studio-claude.zip) | `.claude/agents/` + `CLAUDE.md` — 子代理定义 + 项目规则 |
+| [Hermes](./hermes/) | [vibe-coding-studio-hermes.zip](./vibe-coding-studio-hermes.zip) | `.hermes/skills/` — 每个 Agent 一个 SKILL.md（agentskills.io 规范） |
+
+每个 ZIP 包含 13 个文件：2 × AGENTS.md, 2 × MEMORY.md, 7 × SOUL.md, 1 × 组织概览, 1 × INSTALL.md。
+
 ## 快速开始
 
-### 方式一：在 TeamAgent 上使用（免费）
+### 方式一：下载解压
+
+```bash
+# 选择你的平台
+unzip vibe-coding-studio-openclaw.zip -d ./my-project   # OpenClaw
+unzip vibe-coding-studio-claude.zip -d ./my-project      # Claude Code
+unzip vibe-coding-studio-hermes.zip -d ./my-project      # Hermes
+```
+
+### 方式二：在 TeamAgent 上使用（免费）
 
 1. 访问 [teamagent.top](https://teamagent.top)
 2. 注册免费账号
 3. 选择 **Vibe Coding Studio** 模板
 4. 点击「使用模板」— AI 团队即刻就绪
 
-### 方式二：自部署 TeamAgent 使用
+### 方式三：自定义 YAML 源文件
 
-1. 将本仓库的模板文件复制到 TeamAgent 预设目录：
-   ```bash
-   # 复制组织预设
-   cp orgs/vibe-coding.yaml /path/to/teamagent/api/modules/tpl/data/presets/orgs/
-
-   # 复制 Pack 预设
-   cp packs/*.yaml /path/to/teamagent/api/modules/tpl/data/presets/packs/
-   ```
-2. 重启 TeamAgent 服务
-3. 模板将出现在模板浏览器中
-
-### 方式三：直接使用 YAML
-
-每个 Pack YAML 定义了：
-- **O*NET 职业代码** — 基于真实职业标准的角色定义
-- **Skills（技能）** 和 **Constraints（约束）** — 行为边界
-- **Tasks（任务）** — 职责定义
-- **Workflow（工作流）** — Agent 间交接规则
-
-你可以将这些定义适配到任何多智能体框架中。
+编辑 `orgs/vibe-coding.yaml` 和 `packs/*.yaml` 自定义 Agent，然后用 [TeamAgent](https://github.com/ftkey/teamagent) 重新生成平台文件。
 
 ## 文件结构
 
 ```
 teamagent-vibe-template/
 ├── orgs/
-│   └── vibe-coding.yaml      # 组织预设（引用 Pack）
+│   └── vibe-coding.yaml              # 组织预设（引用 Pack）
 ├── packs/
-│   ├── creative-studio.yaml  # Creative Studio Pack（3 个 Agent）
-│   └── product-delivery.yaml # Product Delivery Pack（4 个 Agent）
-├── README.md                 # 英文文档
-├── README_ZH.md              # 中文文档
-└── LICENSE                   # MIT 许可证
+│   ├── creative-studio.yaml          # Creative Studio Pack（3 个 Agent）
+│   └── product-delivery.yaml         # Product Delivery Pack（4 个 Agent）
+├── openclaw/                         # 预生成 OpenClaw 文件
+│   ├── AGENTS.md
+│   ├── Creative_Studio/
+│   │   ├── AGENTS.md
+│   │   ├── MEMORY.md
+│   │   ├── Visual_Designer/SOUL.md
+│   │   ├── Content_Creator/SOUL.md
+│   │   └── Brand_Manager/SOUL.md
+│   ├── Product_Delivery/
+│   │   ├── AGENTS.md
+│   │   ├── MEMORY.md
+│   │   ├── Product_Manager/SOUL.md
+│   │   ├── Product_Designer/SOUL.md
+│   │   ├── Developer/SOUL.md
+│   │   └── Quality_Engineer/SOUL.md
+│   └── INSTALL.md
+├── claude/                           # 预生成 Claude Code 文件
+├── hermes/                           # 预生成 Hermes 文件
+├── vibe-coding-studio-openclaw.zip
+├── vibe-coding-studio-claude.zip
+└── vibe-coding-studio-hermes.zip
 ```
 
 ## YAML 格式说明
@@ -113,32 +133,10 @@ workflow:
 
 ## 自定义
 
-### 修改 Agent
-
-编辑任意 Pack YAML 即可：
-- 增减 Agent
-- 修改技能和约束
-- 调整工作流交接规则
-
-### 创建新 Pack
-
-1. 在 `packs/` 下创建新的 YAML 文件
-2. 定义你的 Agent 和工作流
-3. 在 `orgs/vibe-coding.yaml` 的 `packIds` 中引用
-
-### 独立使用
-
-Agent 定义遵循通用格式，兼容：
-- TeamAgent 的 MCP（Model Context Protocol）集成
-- 自定义多智能体编排框架
-- 单次 LLM 调用的 Prompt 工程
+1. 编辑 `packs/` 下的 YAML 文件，增减 Agent 或修改技能
+2. 添加新 Pack，在 `orgs/vibe-coding.yaml` 中引用
+3. 用 [TeamAgent](https://github.com/ftkey/teamagent) 重新生成平台文件
 
 ## 许可证
 
 MIT — 自由使用、修改和分发。
-
-## 链接
-
-- **TeamAgent 平台**：[teamagent.top](https://teamagent.top)
-- **TeamAgent 源码**：[github.com/ftkey/teamagent](https://github.com/ftkey/teamagent)
-- **反馈问题**：[GitHub Issues](https://github.com/ftkey/teamagent-vibe-template/issues)
