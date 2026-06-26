@@ -2,7 +2,7 @@
 
 > Open-source multi-agent organization template for [TeamAgent](https://github.com/ftkey/teamagent) — AI-powered team generation platform.
 
-**[Try it online →](https://teamagent.top)**
+**[Try it online →](https://teamagent.top)**　　[中文文档](./README_ZH.md)
 
 ## What is Vibe Coding Studio?
 
