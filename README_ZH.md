@@ -33,57 +33,78 @@ Vibe Coding Studio 是一个开箱即用的多智能体团队模板，包含 **7
 
 三个平台的预生成配置文件：
 
-| 平台 | 目录 | 说明 |
-|---|---|---|
-| OpenClaw | [openclaw/](./openclaw/) | `.openclaw/workspace/` — AGENTS.md, SOUL.md, IDENTITY.md, USER.md, TOOLS.md |
-| Claude Code | [claude/](./claude/) | `.claude/agents/` + `CLAUDE.md` — 子代理定义 + 项目规则 |
-| Hermes | [hermes/](./hermes/) | `.hermes/skills/` — 每个 Agent 一个 SKILL.md（agentskills.io 规范） |
+### [Claude Code](./claude/)
 
-每个平台包含 13 个文件：2 × AGENTS.md, 2 × MEMORY.md, 7 × SOUL.md, 1 × 组织概览, 1 × INSTALL.md。
+```
+.claude/
+├── CLAUDE.md                    # 项目规则 + 团队协调
+└── agents/
+    ├── visual-designer.md       # 子代理定义
+    ├── content-creator.md
+    ├── brand-manager.md
+    ├── product-manager.md
+    ├── product-designer.md
+    ├── developer.md
+    └── quality-engineer.md
+```
+
+### [OpenClaw](./openclaw/)
+
+```
+.openclaw/workspace/
+├── AGENTS.md                    # 团队结构 + sessions_spawn 协调
+├── USER.md                      # 用户偏好模板
+├── TOOLS.md                     # 工具使用约定
+├── visual_designer/
+│   ├── SOUL.md                  # 性格 + 规则 + 技能
+│   └── IDENTITY.md              # 名称 + emoji + 类型
+├── content_creator/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── brand_manager/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── product_manager/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── product_designer/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── developer/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+└── quality_engineer/
+    ├── SOUL.md
+    └── IDENTITY.md
+```
+
+### [Hermes](./hermes/)
+
+```
+.hermes/skills/
+├── research/
+│   ├── visual-designer/SKILL.md
+│   ├── content-creator/SKILL.md
+│   ├── brand-manager/SKILL.md
+│   └── team-coordinator/SKILL.md
+└── engineering/
+    ├── product-manager/SKILL.md
+    ├── product-designer/SKILL.md
+    ├── developer/SKILL.md
+    ├── quality-engineer/SKILL.md
+    └── team-coordinator/SKILL.md
+```
 
 ## 快速开始
 
-### 方式一：复制到项目
-
 ```bash
-# 选择你的平台，复制文件到项目目录
-cp -r openclaw/ ./my-project/    # OpenClaw
-cp -r claude/ ./my-project/      # Claude Code
-cp -r hermes/ ./my-project/      # Hermes
+# 复制到项目根目录
+cp -r claude/.claude/ ./my-project/.claude/        # Claude Code
+cp -r openclaw/.openclaw/ ./my-project/.openclaw/  # OpenClaw
+cp -r hermes/.hermes/ ./my-project/.hermes/        # Hermes
 ```
 
-### 方式二：在 TeamAgent 上使用（免费）
-
-1. 访问 [teamagent.top](https://teamagent.top)
-2. 注册免费账号
-3. 选择 **Vibe Coding Studio** 模板
-4. 点击「使用模板」— AI 团队即刻就绪
-
-## 文件结构
-
-```
-teamagent-vibe-template/
-├── openclaw/
-│   ├── AGENTS.md
-│   ├── Creative_Studio/
-│   │   ├── AGENTS.md
-│   │   ├── MEMORY.md
-│   │   ├── Visual_Designer/SOUL.md
-│   │   ├── Content_Creator/SOUL.md
-│   │   └── Brand_Manager/SOUL.md
-│   ├── Product_Delivery/
-│   │   ├── AGENTS.md
-│   │   ├── MEMORY.md
-│   │   ├── Product_Manager/SOUL.md
-│   │   ├── Product_Designer/SOUL.md
-│   │   ├── Developer/SOUL.md
-│   │   └── Quality_Engineer/SOUL.md
-│   └── INSTALL.md
-├── claude/
-│   └── (同上结构)
-└── hermes/
-    └── (同上结构)
-```
+或在线使用：[teamagent.top](https://teamagent.top) — 免费注册 → 选择 **Vibe Coding Studio** → 「使用模板」
 
 ## 许可证
 

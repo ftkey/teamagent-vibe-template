@@ -33,57 +33,78 @@ Vibe Coding Studio is a ready-to-use multi-agent team template. It spawns **7 AI
 
 Pre-generated configuration files for 3 platforms:
 
-| Platform | Directory | Description |
-|---|---|---|
-| OpenClaw | [openclaw/](./openclaw/) | `.openclaw/workspace/` — AGENTS.md, SOUL.md, IDENTITY.md, USER.md, TOOLS.md |
-| Claude Code | [claude/](./claude/) | `.claude/agents/` + `CLAUDE.md` — subagent definitions + project rules |
-| Hermes | [hermes/](./hermes/) | `.hermes/skills/` — SKILL.md per agent (agentskills.io spec) |
+### [Claude Code](./claude/)
 
-Each platform contains 13 files: 2 × AGENTS.md, 2 × MEMORY.md, 7 × SOUL.md, 1 × org overview, 1 × INSTALL.md.
+```
+.claude/
+├── CLAUDE.md                    # Project rules + team coordination
+└── agents/
+    ├── visual-designer.md       # Subagent definitions
+    ├── content-creator.md
+    ├── brand-manager.md
+    ├── product-manager.md
+    ├── product-designer.md
+    ├── developer.md
+    └── quality-engineer.md
+```
+
+### [OpenClaw](./openclaw/)
+
+```
+.openclaw/workspace/
+├── AGENTS.md                    # Team structure + sessions_spawn coordination
+├── USER.md                      # User preference template
+├── TOOLS.md                     # Tool usage conventions
+├── visual_designer/
+│   ├── SOUL.md                  # Personality + rules + skills
+│   └── IDENTITY.md              # Name + emoji + creature type
+├── content_creator/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── brand_manager/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── product_manager/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── product_designer/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+├── developer/
+│   ├── SOUL.md
+│   └── IDENTITY.md
+└── quality_engineer/
+    ├── SOUL.md
+    └── IDENTITY.md
+```
+
+### [Hermes](./hermes/)
+
+```
+.hermes/skills/
+├── research/
+│   ├── visual-designer/SKILL.md
+│   ├── content-creator/SKILL.md
+│   ├── brand-manager/SKILL.md
+│   └── team-coordinator/SKILL.md
+└── engineering/
+    ├── product-manager/SKILL.md
+    ├── product-designer/SKILL.md
+    ├── developer/SKILL.md
+    ├── quality-engineer/SKILL.md
+    └── team-coordinator/SKILL.md
+```
 
 ## Quick Start
 
-### Option 1: Copy to your project
-
 ```bash
-# Pick your platform and copy files to your project
-cp -r openclaw/ ./my-project/    # OpenClaw
-cp -r claude/ ./my-project/      # Claude Code
-cp -r hermes/ ./my-project/      # Hermes
+# Copy to your project root
+cp -r claude/.claude/ ./my-project/.claude/        # Claude Code
+cp -r openclaw/.openclaw/ ./my-project/.openclaw/  # OpenClaw
+cp -r hermes/.hermes/ ./my-project/.hermes/        # Hermes
 ```
 
-### Option 2: Use on TeamAgent (Free)
-
-1. Visit [teamagent.top](https://teamagent.top)
-2. Sign up for a free account
-3. Select **Vibe Coding Studio** template
-4. Click "Use Template" — your AI team is ready
-
-## File Structure
-
-```
-teamagent-vibe-template/
-├── openclaw/
-│   ├── AGENTS.md
-│   ├── Creative_Studio/
-│   │   ├── AGENTS.md
-│   │   ├── MEMORY.md
-│   │   ├── Visual_Designer/SOUL.md
-│   │   ├── Content_Creator/SOUL.md
-│   │   └── Brand_Manager/SOUL.md
-│   ├── Product_Delivery/
-│   │   ├── AGENTS.md
-│   │   ├── MEMORY.md
-│   │   ├── Product_Manager/SOUL.md
-│   │   ├── Product_Designer/SOUL.md
-│   │   ├── Developer/SOUL.md
-│   │   └── Quality_Engineer/SOUL.md
-│   └── INSTALL.md
-├── claude/
-│   └── (same structure)
-└── hermes/
-    └── (same structure)
-```
+Or use online: [teamagent.top](https://teamagent.top) — sign up free → select **Vibe Coding Studio** → "Use Template"
 
 ## License
 
